@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cycle Time & Capacity Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar collapsed" id="sidebar">
+	<div class = "sidebar-content">
+		<h3>Filters</h3>
+		<input type="file" id="excelInput" accept=".xlsx,.xls" multiple />
+        	<label for="productGroup">Product Group</label>
+        	<select id="productGroup">
+            		<option value="">Select Product Group</option>
+        	</select>
+
+        	<label for="model">Model</label>
+        	<select id="model">
+            		<option value="">Select Model</option>
+        	</select>
+
+        	<label for="machineType">Machine Type</label>
+        	<select id="machineType">
+            		<option value="">Select Machine Type</option>
+        	</select>
+		<div class="data-toggle">
+    			<span>Dark Mode</span>
+
+    			<label class="switch">
+        			<input type="checkbox" id="darkMode">
+        			<span class="slider"></span>
+    			</label>
+
+		</div>
+	</div>
+    </aside>
+    <div class="button-container">
+    <button id="toggleSidebar">▶</button>
+    </div>
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Static Container -->
+        <div class="static-container">
+            <div class="card">
+                <span class="label">Manual/Robot</span>
+                <span id="manualRobot">-</span>
+            </div>
+
+            <div class="card">
+                <span class="label">Total</span>
+                <span id="totalValue">-</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Container -->
+        <div id="dynamicContainer" class="dynamic-container">
+		<div class="card">
+		<span class="label" id="card-headers">PROCESS</span>
+	    	<div class ="card-values">
+            		<span class="value" id="card-headers">CYCLE TIME</span>
+	    		<span class="value" id="card-headers">CAPACITY</span>
+	    	</div>
+	</div>
+	</div>
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
